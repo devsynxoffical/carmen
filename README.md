@@ -19,4 +19,11 @@ Styles live in `styles.css`, behaviour in `script.js`, media in `assets/`.
 ## Things to connect before launch
 
 - Forms open a prefilled email to Carmen. Replace the `form[data-mail]` handler in `script.js` with the CRM form endpoint when it is available.
-- The property search embeds the Canopy MLS IDX link set as `MLS_URL` in `script.js`.
+- The property search embeds the Canopy MLS IDX link set on `iframe[data-mls]` in `script.js`.
+
+## Media
+
+- Hero film: three encodes of one clip (`hero-4k.mp4`, `hero-1080.mp4`, `hero-720.mp4`). `script.js` picks one by screen size, pixel density and connection, and skips the film for reduced-motion and data-saver visitors, who see `hero-lake.jpg`.
+- Hero film source: "Scenic aerial view of lakeside community at sunset" by Rafael Martinez on Pexels (video 37876453). It shows a lakeside community, not Lake Norman itself.
+- Photos are from Pexels (free for commercial use), one per slot. `carmen-hartzell.webp` is the client's own portrait.
+- Asset files are cached for a week (`vercel.json`), so give a replaced file a new name.

@@ -101,7 +101,7 @@ def header(current):
 
 def footer():
     return f'''<footer class="site-footer on-dark">
-  <div class="foot-bg"><img src="assets/aerial-2.webp" alt="" loading="lazy"></div>
+  <div class="foot-bg"><img src="assets/footer-lake.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="subscribe">
       <h2 data-split>Subscribe Now</h2>
@@ -179,13 +179,13 @@ def page(fname, title, desc, body, lang="en", schema=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:image" content="assets/og-lake.jpg">
 <meta name="theme-color" content="#242B24">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">{ld}
+<link rel="stylesheet" href="styles.css?v=4">{ld}
 </head>
 <body>
 {header(fname)}
@@ -193,7 +193,7 @@ def page(fname, title, desc, body, lang="en", schema=False):
 {body}
 </main>
 {footer()}
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
 '''
@@ -202,13 +202,14 @@ def page(fname, title, desc, body, lang="en", schema=False):
     print("wrote", fname, len(html))
 
 
-def hero_inner(img, title, tag, buttons=""):
+def hero_inner(img, title, tag, buttons="", crumb="", pos="50% 50%"):
     return f'''<section class="hero short">
-  <div class="hero-media"><img src="assets/{img}" alt=""></div>
+  <div class="hero-media"><img src="assets/{img}" alt="" style="object-position:{pos}" fetchpriority="high"></div>
   <div class="hero-in">
-    <h1 data-split>{title}</h1>
-    <p class="tag rise" style="--delay:.35s">{tag}</p>
-    {('<div class="btn-row rise" style="--delay:.5s">' + buttons + '</div>') if buttons else ''}
+    <span class="crumb rise" style="--delay:.15s"><a href="index.html">Home</a><i></i>{crumb}</span>
+    <h1 data-split style="--delay:.2s">{title}</h1>
+    <p class="tag rise" style="--delay:.6s">{tag}</p>
+    {('<div class="btn-row rise" style="--delay:.75s">' + buttons + '</div>') if buttons else ''}
   </div>
 </section>'''
 
@@ -293,27 +294,51 @@ REVIEWS = [
 STARS = f'<span aria-label="5 out of 5 stars">{I["star"] * 5}</span>'
 
 
-def testimonials(title="What Clients Say"):
-    slides = ""
-    for name, en, es in REVIEWS:
-        es_html = f'<em lang="es">{es}</em>' if es else ""
-        slides += f'''<figure class="tslide">
-          <figcaption class="tperson"><i aria-hidden="true">{name[0]}</i><div>{STARS}<b>{name}</b><small>Google Review</small></div></figcaption>
-          <blockquote>&ldquo;{en}&rdquo;{es_html}</blockquote>
-        </figure>'''
+VOICES = [
+    ("Rachel Salazar", "Client", "She guided us through negotiations with skill and got us a fantastic deal. We highly recommend her!", None),
+    ("Robert Roy", "Home buyer", "Carmen made us feel more than a buyer as she really cared about our vision and needs in a home purchase.", None),
+    ("Maribel Martinez", "Client", "Whenever I needed her she was there to answer my questions and find the best options for my needs.", "Siempre que la nesecite ella estuvo para contestar mis preguntas y buscar las mejores opciones para mis necesidades."),
+    ("Vikki R", "Home buyer", "Carmen was quick and detailed with all paperwork. We were always well informed on next steps and deadlines. She's also a stellar negotiator.", None),
+    ("Mede More", "Client", "Excellent realtor and human being, she succeeds at making your dream come true!!", "Excelente realtor y ser humano, logra llevarte a que tu sueño se te cumpla!!"),
+    ("AB Group", "Commercial client", "Her expertise and dedication have made a complex project feel manageable and stress-free. If you need a top-notch real estate professional, Carmen is the one to call.", None),
+]
+
+
+def voices(title="What Clients Say"):
+    slides = picks = ""
+    for i, (name, role, en, es) in enumerate(VOICES):
+        on = " on" if i == 0 else ""
+        es_html = f'<p class="v-es" lang="es">&ldquo;{es}&rdquo;</p>' if es else ""
+        slides += f'''<figure class="v-slide{on}">
+            <blockquote data-words>&ldquo;{en}&rdquo;</blockquote>{es_html}
+            <figcaption><i aria-hidden="true">{name[0]}</i><div><b>{name}</b><small>{role}, Google review</small></div></figcaption>
+          </figure>'''
+        picks += f'''<button class="v-pick{on}" role="tab" aria-selected="{'true' if i == 0 else 'false'}"><i aria-hidden="true">{name[0]}</i><span><b>{name}</b><small>{role}</small></span><em class="bar"></em></button>'''
     return f'''<section class="sec" id="reviews">
   <div class="wrap">
-    {head("Testimonials", title, "Google reviews from buyers, sellers and commercial clients who worked with Carmen.", btn("reviews.html", "Read All Reviews", "btn-line"))}
-    <div class="tsl" data-slider>
-      <div>
-        <div class="tslides">{slides}</div>
+    <div class="voices on-dark" data-voices>
+      <div class="v-head">
+        <div>
+          <span class="label rise">Client reviews</span>
+          <h2 class="h2" data-split>{title}</h2>
+        </div>
+        <div class="v-score rise"><b>5<sup>★</sup></b><div>{STARS}<span>Google reviews from buyers, sellers and commercial clients</span></div></div>
+      </div>
+      <div class="v-body">
+        <div class="v-stage" aria-live="polite">
+          <span class="v-mark" aria-hidden="true">&ldquo;</span>
+          {slides}
+        </div>
+        <div class="v-list" role="tablist" aria-label="Choose a review">{picks}</div>
+      </div>
+      <div class="v-foot">
         <div class="tnav">
           <button class="round" data-prev aria-label="Previous review">{I["left"]}</button>
           <button class="round" data-next aria-label="Next review">{I["right"]}</button>
-          <span class="tcount" aria-live="polite">1 / {len(REVIEWS)}</span>
+          <span class="v-count">1 / {len(VOICES)}</span>
         </div>
+        {btn("reviews.html", "Read the Full Reviews", "btn-glass")}
       </div>
-      <div class="tpic reveal" data-par="50"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" loading="lazy" width="560" height="706"></div>
     </div>
   </div>
 </section>'''
@@ -422,15 +447,23 @@ PLACES = [
 ]
 
 
-def places():
-    cards = ""
+def towns(img, alt):
+    items = ""
     for name, county, d in PLACES:
-        cards += f'''<a class="place" href="properties.html" data-cursor="Search Homes"><span class="co">{I["pin"]}{county}</span><span class="go">{I["arrow"]}</span><span class="bt"><b>{name}</b><span>{d}</span></span></a>'''
+        items += f'''<a class="town" href="properties.html" data-cursor="Search homes"><b>{name}</b><small>{county}</small><span>{d}</span><i>{I["arrow"]}</i></a>'''
     return f'''<section class="sec" id="areas">
-  <div class="wrap">
-    {head("Around Lake Norman", "Know the Lake Before You Choose a Home", "Each town on the shoreline has its own character. Drag to explore them, then search homes in the one that fits.", '<div class="tnav rail-nav"><button class="round" data-rail-prev aria-label="Previous towns">' + I["left"] + '</button><button class="round" data-rail-next aria-label="More towns">' + I["right"] + '</button></div>')}
+  <div class="wrap towns">
+    <div class="towns-pic">
+      <div class="pic reveal" data-par="40"><img src="assets/{img}" alt="{alt}" loading="lazy"></div>
+      <p class="towns-note rise">Lake Norman touches four counties: Mecklenburg, Iredell, Lincoln and Catawba.</p>
+    </div>
+    <div>
+      <span class="label rise">Around Lake Norman</span>
+      <h2 class="h2" data-split>Know the Lake Before You Choose a Home</h2>
+      <p class="sub rise">Each town on the shoreline has its own character. Pick one to search homes there.</p>
+      <div class="town-list rise">{items}</div>
+    </div>
   </div>
-  <div class="rail" data-rail>{cards}</div>
 </section>'''
 
 
@@ -524,25 +557,26 @@ def card(href, img, alt, title, tag, bits):
 
 
 # ================================================================== HOME
-home = f'''<section class="hero">
+home = f'''<section class="hero" data-hero>
   <div class="hero-media">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+    <img class="poster" src="assets/hero-lake.jpg" alt="" fetchpriority="high">
+    <video muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-uhd="assets/hero-4k.mp4" data-hd="assets/hero-1080.mp4" data-sd="assets/hero-720.mp4"></video>
   </div>
   <div class="hero-in">
-    <h1 data-split>The Home of Your Dreams Is Waiting for You</h1>
-    <p class="tag rise" style="--delay:.45s">Discover your perfect home with confidence</p>
-    <div class="btn-row rise" style="--delay:.6s">
+    <span class="hero-chip rise" style="--delay:.25s"><i></i>Lake Norman, North Carolina</span>
+    <h1 data-split style="--delay:.3s">The Home of Your Dreams Is Waiting for You</h1>
+    <p class="tag rise" style="--delay:.8s">Discover your perfect home with confidence. Buy, sell or invest with a bilingual REALTOR® who has spent over 20 years around the lake.</p>
+    <div class="btn-row rise" style="--delay:.95s">
       {btn("properties.html", "Search Homes")}
       {btn("sellers.html#report", "Get My Home Value", "btn-glass")}
     </div>
   </div>
-  <span class="hero-chip rise" style="--delay:.9s"><i></i>Lake Norman, North Carolina</span>
-  <a class="hero-scroll rise" style="--delay:.9s" href="#who" aria-label="Scroll down">{I["down"]}</a>
+  <a class="hero-scroll rise" style="--delay:1.2s" href="#who" aria-label="Scroll down"><span>Scroll</span>{I["down"]}</a>
 </section>
 
 <section class="sec first" id="who">
-  <div class="wrap center">
-    <span class="label rise">Who Is Carmen?</span>
+  <div class="wrap">
+    <span class="label rise">Who is Carmen?</span>
     <p class="statement" data-scrub>With over 20 years in the Lake Norman area and a background as a high school Spanish teacher, Carmen Hartzell combines local expertise, integrity, and a passion for helping others. Where exceptional properties meet personalized service.</p>
     {stats()}
   </div>
@@ -550,27 +584,27 @@ home = f'''<section class="hero">
 
 {marquee()}
 
-<section class="sec first">
+<section class="sec">
   <div class="wrap">
     {head("Services", "Buy. Sell. Invest. Smarter.", "Whether you're buying, selling, or investing, start with the part that fits.", btn("contact.html", "Let's Talk", "btn-line"))}
     <div class="grid2">
-      {card("buyers.html", "kitchen.webp", "Bright white kitchen with hardwood floors", "Buyers", "Find your home", ["Showings", "Negotiation", "Closing"])}
-      {card("sellers.html", "aerial-2.webp", "Aerial view of homes in the Lake Norman area", "Sellers", "Free equity report", ["Home value", "Pricing", "Representation"])}
-      {card("invest.html", "aerial-5.webp", "Aerial view of a neighborhood and golf course", "Invest and Commercial", "Grow smarter", ["Investment homes", "Commercial", "Land"])}
-      {card("properties.html", "aerial-1.webp", "Aerial view of a Lake Norman neighborhood", "Search Properties", "Live MLS listings", ["Canopy MLS", "Updated listings", "Book a showing"])}
+      {card("buyers.html", "card-buyers.webp", "Family home with a covered front porch on a tree-lined street", "Buyers", "Find your home", ["Showings", "Negotiation", "Closing"])}
+      {card("sellers.html", "card-sellers.webp", "Suburban home with a for sale sign in the front yard", "Sellers", "Free equity report", ["Home value", "Pricing", "Representation"])}
+      {card("invest.html", "card-invest.webp", "Brick and glass office building behind mature trees", "Invest and Commercial", "Grow smarter", ["Investment homes", "Commercial", "Land"])}
+      {card("properties.html", "card-search.webp", "Aerial view of homes on wide green lots", "Search Properties", "Live MLS listings", ["Canopy MLS", "Updated listings", "Book a showing"])}
     </div>
   </div>
 </section>
 
 <section class="expand" data-expand aria-label="Explore your dream home">
   <div class="expand-stick">
-    <div class="floater f1"><img src="assets/keys-couple.webp" alt="" loading="lazy"></div>
-    <div class="floater f2"><img src="assets/aerial-1.webp" alt="" loading="lazy"></div>
-    <div class="floater f3"><img src="assets/aerial-3.webp" alt="" loading="lazy"></div>
-    <div class="floater f4"><img src="assets/buyers-couple.webp" alt="" loading="lazy"></div>
+    <div class="floater f1"><img src="assets/float-living.webp" alt="" loading="lazy"></div>
+    <div class="floater f2"><img src="assets/float-kitchen.webp" alt="" loading="lazy"></div>
+    <div class="floater f3"><img src="assets/float-bedroom.webp" alt="" loading="lazy"></div>
+    <div class="floater f4"><img src="assets/float-yard.webp" alt="" loading="lazy"></div>
     <h2 class="expand-title"><span class="l1">Explore Your Dream Home</span><span class="l2">And Make It a Reality</span></h2>
     <a class="expand-media" href="properties.html" data-cursor="View Details">
-      <img src="assets/kitchen.webp" alt="Bright white kitchen with hardwood floors in a Lake Norman area home">
+      <img src="assets/expand-main.webp" alt="Stone-fronted home with a lit front porch at dusk" loading="lazy">
       <div class="expand-cap"><b>A home that checks every box</b><span>Spacious layouts, modern finishes, Lake Norman living</span></div>
     </a>
   </div>
@@ -578,27 +612,19 @@ home = f'''<section class="hero">
 
 <section class="sec">
   <div class="wrap">
-    {head("Why Carmen", "The Best Way to Find Your Perfect Home", "From spacious layouts to modern finishes, find the home that blends elegance, comfort, and functionality.", center=True)}
+    {head("Why Carmen", "The Best Way to Find Your Perfect Home", "From spacious layouts to modern finishes, find the home that blends elegance, comfort, and functionality.")}
     <div class="tabs" data-tabs>
       <div class="tablist" role="tablist">
-        <button class="tab on" role="tab">20+ Years of Local Expertise</button>
-        <button class="tab" role="tab">Bilingual Representation</button>
-        <button class="tab" role="tab">Residential and Commercial</button>
-        <button class="tab" role="tab">Guidance at Every Step</button>
+        <button class="tab on" role="tab" aria-selected="true"><b>20+ years of local expertise</b><span class="tx"><span>With over 20 years in the Lake Norman area, Carmen combines local expertise, integrity, and a passion for helping others.</span></span><em class="bar"></em></button>
+        <button class="tab" role="tab" aria-selected="false"><b>Bilingual representation</b><span class="tx"><span>As a bilingual agent and former high school Spanish teacher, she bridges language gaps. ¡Se habla Español!</span></span><em class="bar"></em></button>
+        <button class="tab" role="tab" aria-selected="false"><b>Residential and commercial</b><span class="tx"><span>Strong representation in both residential and commercial transactions, always putting her clients' best interests first.</span></span><em class="bar"></em></button>
+        <button class="tab" role="tab" aria-selected="false"><b>Guidance at every step</b><span class="tx"><span>Carmen's knowledgeable and trustworthy approach ensures you feel confident and informed every step of the way.</span></span><em class="bar"></em></button>
       </div>
-      <div class="tabview">
-        <div class="tabpics">
-          <img class="on" src="assets/hero-poster.jpg" alt="Aerial view of a Lake Norman neighborhood" loading="lazy">
-          <img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell" loading="lazy" style="object-position:50% 22%">
-          <img src="assets/aerial-3.webp" alt="Homes among trees" loading="lazy">
-          <img src="assets/keys-couple.webp" alt="Couple receiving the keys to their new home" loading="lazy" style="object-position:50% 30%">
-        </div>
-        <div class="tabtext">
-          <p class="on">With over 20 years in the Lake Norman area, Carmen combines local expertise, integrity, and a passion for helping others.</p>
-          <p>As a bilingual agent and former high school Spanish teacher, she bridges language gaps. ¡Se habla Español!</p>
-          <p>Strong representation in both residential and commercial transactions, always putting her clients' best interests first.</p>
-          <p>Carmen's knowledgeable and trustworthy approach ensures you feel confident and informed every step of the way.</p>
-        </div>
+      <div class="tabpics reveal">
+        <img class="on" src="assets/tab-local.webp" alt="Aerial view of a neighborhood stretching toward the horizon" loading="lazy">
+        <img src="assets/tab-bilingual.webp" alt="Agent explaining a home to a client" loading="lazy">
+        <img src="assets/tab-commercial.webp" alt="Entrance of a modern commercial building" loading="lazy">
+        <img src="assets/tab-guidance.webp" alt="Agent welcoming a client at the front door" loading="lazy">
       </div>
     </div>
   </div>
@@ -609,24 +635,26 @@ home = f'''<section class="hero">
     {head("How It Works", "Four Steps, One Agent Beside You", "The same clear path whether you are buying your first home or selling the one you have lived in for years.", center=True)}
     {stack([
         ("Start with a conversation", "Tell Carmen what you want, when you want it and what worries you. In English or in Spanish.",
-         ["Your goals, budget and timing", "A plan that fits your situation"], "carmen-hartzell.webp", "Carmen Hartzell"),
+         ["Your goals, budget and timing", "A plan that fits your situation"], "step-talk.webp", "Clients shaking hands with an agent across a desk"),
         ("See the options", "Buyers tour homes on their schedule. Sellers get a Home Equity Report tailored to their property.",
-         ["Showings on evenings and weekends", "A value tailored to your home, not a generic estimate"], "kitchen.webp", "Bright white kitchen"),
+         ["Showings on evenings and weekends", "A value tailored to your home, not a generic estimate"], "step-tour.webp", "Agent walking two buyers through a bright empty room"),
         ("Negotiate with confidence", "Clients call Carmen a stellar negotiator. She explains every term before you agree to it.",
-         ["Clear advice on price and terms", "Your best interests first"], "aerial-4.webp", "Aerial view of a neighborhood"),
+         ["Clear advice on price and terms", "Your best interests first"], "step-terms.webp", "Couple reading a document together at home"),
         ("Close and celebrate", "Quick, detailed paperwork and a reminder before every deadline, right up to the day the keys change hands.",
-         ["Always informed on next steps", "Support after closing"], "keys-couple.webp", "Couple receiving the keys to their new home"),
+         ["Always informed on next steps", "Support after closing"], "step-keys.webp", "Family carrying moving boxes into their new home"),
     ])}
   </div>
 </section>
 
-{places()}
+{voices()}
+
+{towns("towns-lake.webp", "Lakefront home with a private dock seen from the air")}
 
 <section class="sec">
   <div class="wrap split">
-    <div class="pic tall reveal" data-par="50"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" loading="lazy" width="560" height="706"></div>
+    <div class="pic tall reveal" data-par="40"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" loading="lazy" width="560" height="706" style="object-position:50% 18%"></div>
     <div class="copy">
-      <span class="label rise">Meet Your Trusted Agent</span>
+      <span class="label rise">Meet your trusted agent</span>
       <h2 class="h2" data-split>Carmen Hartzell</h2>
       <p class="rise">With over 20 years in the Lake Norman area and a background as a high school Spanish teacher, Carmen combines local expertise, integrity, and a passion for helping others to provide personalized, seamless real estate experiences.</p>
       <p class="rise">As a bilingual agent, she bridges language gaps and offers strong representation in both residential and commercial transactions.</p>
@@ -642,8 +670,6 @@ home = f'''<section class="hero">
 
 {value_band()}
 
-{testimonials()}
-
 {es_band()}
 
 {faq()}
@@ -653,11 +679,11 @@ page("index.html", "Carmen Hartzell, REALTOR® | Lake Norman Homes, Cornelius NC
      "Buy. Sell. Invest. Smarter. Carmen Hartzell is a bilingual REALTOR® with over 20 years in the Lake Norman area. Search homes or get your free home value report.", home, schema=True)
 
 # ================================================================== BUYERS
-buyers = f'''{hero_inner("aerial-1.webp", "Find a Home That Checks Every Box", "Your dream home is closer than you think", btn("properties.html", "Search Homes") + btn(TEL, PHONE, "btn-glass"))}
+buyers = f'''{hero_inner("hero-buyers.webp", "Find a Home That Checks Every Box", "Your dream home is closer than you think", btn("properties.html", "Search Homes") + btn(TEL, PHONE, "btn-glass"), "Buyers", "50% 62%")}
 
 <section class="sec first">
   <div class="wrap split">
-    <div class="pic reveal" data-par="50"><img src="assets/kitchen.webp" alt="Bright white kitchen with hardwood floors" width="1600" height="1067"></div>
+    <div class="pic reveal" data-par="40"><img src="assets/buyers-intro.webp" alt="Couple holding up the key to their new home" loading="lazy"></div>
     <div class="copy">
       <span class="label rise">Buyers</span>
       <h2 class="h2" data-split>Explore Your Dream Home Today</h2>
@@ -694,13 +720,13 @@ buyers = f'''{hero_inner("aerial-1.webp", "Find a Home That Checks Every Box", "
     {head("How It Works", "From First Showing to the Keys", center=True)}
     {stack([
         ("Tell me what you need", "We talk through your vision, your budget and what matters most in a home.",
-         ["Neighborhoods and commute", "Must-haves and nice-to-haves"], "buyers-couple.webp", "Couple planning their home search"),
+         ["Neighborhoods and commute", "Must-haves and nice-to-haves"], "buy-plan.webp", "Couple browsing homes on a laptop on the sofa"),
         ("Tour homes", "Carmen coordinates showings around your schedule and points out what to check in each one.",
-         ["Several tours in one day when needed", "Honest feedback on every home"], "kitchen.webp", "Bright white kitchen"),
+         ["Several tours in one day when needed", "Honest feedback on every home"], "buy-tour.webp", "Bright living room with a fireplace"),
         ("Make an offer", "Skilled negotiation on your side, with clear guidance on price and terms.",
-         ["Due diligence and earnest money explained", "A strategy for competitive situations"], "aerial-3.webp", "Aerial view of homes among trees"),
+         ["Due diligence and earnest money explained", "A strategy for competitive situations"], "buy-offer.webp", "Couple going over numbers at the kitchen table"),
         ("Close with confidence", "Quick, detailed paperwork and a heads-up on every deadline until closing day.",
-         ["Inspections, appraisal and financing tracked", "Keys in your hand"], "keys-couple.webp", "Couple receiving the keys to their new home"),
+         ["Inspections, appraisal and financing tracked", "Keys in your hand"], "buy-close.webp", "Couple with their new keys among moving boxes"),
     ])}
   </div>
 </section>
@@ -715,9 +741,7 @@ buyers = f'''{hero_inner("aerial-1.webp", "Find a Home That Checks Every Box", "
   </div>
 </section>
 
-{places()}
-
-{testimonials("What Buyers Say")}
+{pull("Carmen was quick and detailed with all paperwork. We were always well informed on next steps and deadlines. She's also a stellar negotiator.", "Vikki R, Google Review")}
 
 <section class="sec" id="wishlist">
   <div class="wrap split" style="align-items:start">
@@ -740,12 +764,14 @@ buyers = f'''{hero_inner("aerial-1.webp", "Find a Home That Checks Every Box", "
   </div>
 </section>
 
-{faq(FAQ_BUYERS, "Questions Buyers Ask", "Straight answers before you start touring homes.")}'''
+{faq(FAQ_BUYERS, "Questions Buyers Ask", "Straight answers before you start touring homes.")}
+
+{final("Ready to Start Looking?", "Tell Carmen what you want in a home. She answers in English and in Spanish.")}'''
 page("buyers.html", "Buyers | Carmen Hartzell, REALTOR® | Lake Norman NC",
      "Find a home that checks every box. Carmen Hartzell guides Lake Norman area buyers from the first showing to the keys, in English and Spanish.", buyers)
 
 # ================================================================== SELLERS
-sellers = f'''{hero_inner("aerial-2.webp", "Curious About Your Home's Value?", "Find out what your property is worth in today's market", btn("#report", "Get My Home Value") + btn(TEL, PHONE, "btn-glass"))}
+sellers = f'''{hero_inner("hero-sellers.webp", "Curious About Your Home's Value?", "Find out what your property is worth in today's market", btn("#report", "Get My Home Value") + btn(TEL, PHONE, "btn-glass"), "Sellers", "50% 58%")}
 
 <section class="sec first" id="report">
   <div class="wrap split" style="align-items:start">
@@ -786,13 +812,13 @@ sellers = f'''{hero_inner("aerial-2.webp", "Curious About Your Home's Value?", "
     {head("Selling With Carmen", "A Smooth, Rewarding Sale", center=True)}
     {stack([
         ("Know your number", "Start with a Home Equity Report tailored to your property and today's market.",
-         ["Free and personalized", "Sent to your email, printed on request"], "aerial-2.webp", "Aerial view of homes"),
+         ["Free and personalized", "Sent to your email, printed on request"], "sell-value.webp", "Homes and gardens seen from directly above"),
         ("Plan the launch", "Agree on price, preparation and timing before your home goes live.",
-         ["Repairs and presentation", "Photos and a clear timeline"], "kitchen.webp", "Bright white kitchen ready for photos"),
+         ["Repairs and presentation", "Photos and a clear timeline"], "sell-stage.webp", "Dining room staged and ready for photos"),
         ("Negotiate", "Strong representation that always puts your best interests first.",
-         ["Every offer explained", "Price and terms weighed together"], "aerial-6.webp", "Aerial view of a neighborhood"),
+         ["Every offer explained", "Price and terms weighed together"], "sell-deal.webp", "Handshake on the front porch"),
         ("Close", "Clear communication on every deadline until the sale is complete.",
-         ["Paperwork handled quickly", "Informed at each step"], "keys-couple.webp", "Keys changing hands"),
+         ["Paperwork handled quickly", "Informed at each step"], "sell-sold.webp", "Handshake beside a sold sign"),
     ])}
   </div>
 </section>
@@ -821,16 +847,16 @@ sellers = f'''{hero_inner("aerial-2.webp", "Curious About Your Home's Value?", "
   </div>
 </section>
 
-{testimonials("What Sellers and Clients Say")}
+{pull("She guided us through negotiations with skill and got us a fantastic deal. We highly recommend her!", "Rachel Salazar, Google Review")}
 
 {faq(FAQ_SELLERS, "Questions Sellers Ask", "What to know before you decide to list.")}
 
-{value_band()}'''
+{final("Thinking About Selling?", "Start with your number, then decide. Carmen answers in English and in Spanish.")}'''
 page("sellers.html", "Sellers: Free Home Equity Report | Carmen Hartzell, REALTOR®",
      "Thinking about selling? Get a free, personalized Home Equity Report from Carmen Hartzell and find out what your Lake Norman area home is worth today.", sellers)
 
 # ================================================================== INVEST
-invest = f'''{hero_inner("aerial-4.webp", "Buy. Sell. Invest. Smarter.", "Residential and commercial representation around Lake Norman", btn("contact.html", "Talk to Carmen") + btn(TEL, PHONE, "btn-glass"))}
+invest = f'''{hero_inner("hero-invest.webp", "Buy. Sell. Invest. Smarter.", "Residential and commercial representation around Lake Norman", btn("contact.html", "Talk to Carmen") + btn(TEL, PHONE, "btn-glass"), "Invest and Commercial")}
 
 <section class="sec first">
   <div class="wrap split">
@@ -846,7 +872,7 @@ invest = f'''{hero_inner("aerial-4.webp", "Buy. Sell. Invest. Smarter.", "Reside
       </ul>
       <div class="btn-row rise">{btn("contact.html", "Start a Conversation", "btn-ink")}</div>
     </div>
-    <div class="pic reveal" data-par="50"><img src="assets/aerial-5.webp" alt="Aerial view of a neighborhood beside a golf course" loading="lazy"></div>
+    <div class="pic reveal" data-par="40"><img src="assets/invest-intro.webp" alt="Small commercial building with storefront windows" loading="lazy"></div>
   </div>
 </section>
 
@@ -896,17 +922,20 @@ invest = f'''{hero_inner("aerial-4.webp", "Buy. Sell. Invest. Smarter.", "Reside
   </div>
 </section>
 
-{faq(FAQ_INVEST, "Questions Investors Ask", "Residential, commercial and land.")}'''
+{faq(FAQ_INVEST, "Questions Investors Ask", "Residential, commercial and land.")}
+
+{final("Have a Property or a Project in Mind?", "A short call is enough to see whether it fits. English or Español.")}'''
 page("invest.html", "Invest and Commercial | Carmen Hartzell, REALTOR® | Lake Norman NC",
      "Residential investment, commercial and land representation in the Lake Norman area with Carmen Hartzell, a bilingual REALTOR® licensed in North Carolina.", invest)
 
 # ================================================================== PROPERTIES
-props = f'''{hero_inner("aerial-3.webp", "Search Homes Here", "Discover exclusive real estate opportunities")}
+props = f'''{hero_inner("hero-properties.webp", "Search Homes Here", "Discover exclusive real estate opportunities", btn("#listings", "Browse Listings") + btn(TEL, PHONE, "btn-glass"), "Properties")}
 
-<section class="sec first">
+<section class="sec first" id="listings">
   <div class="wrap">
     {head("Listings", "Explore Properties", "Live listings from the Canopy MLS. Found one you love? Text Carmen the address and she will set up a showing.", btn(MLS, "Open Full Search", "btn-line", ' target="_blank" rel="noopener"'))}
     <div class="mls rise">
+      <div class="mls-bar"><span>Live listings from the Canopy MLS</span><a href="{MLS}" target="_blank" rel="noopener">Search not showing? Open it in a new tab</a></div>
       <iframe data-mls title="Canopy MLS property search" loading="lazy"></iframe>
     </div>
   </div>
@@ -924,7 +953,7 @@ props = f'''{hero_inner("aerial-3.webp", "Search Homes Here", "Discover exclusiv
   </div>
 </section>
 
-{places()}
+{towns("towns-shore.webp", "Wooded lake shoreline seen from the air")}
 
 <section class="sec" id="wishlist">
   <div class="wrap split" style="align-items:start">
@@ -952,11 +981,11 @@ page("properties.html", "Search Properties | Carmen Hartzell, REALTOR® | Lake N
      "Search homes for sale in the Lake Norman area with live Canopy MLS listings from Carmen Hartzell, REALTOR®.", props)
 
 # ================================================================== ABOUT
-about = f'''{hero_inner("hero-poster.jpg", "Meet Your Trusted Agent", "Carmen Hartzell, REALTOR®, licensed in NC")}
+about = f'''{hero_inner("hero-about.webp", "Meet Your Trusted Agent", "Carmen Hartzell, REALTOR®, licensed in NC", btn(TEL, PHONE) + btn("contact.html", "Send a Message", "btn-glass"), "About", "50% 70%")}
 
 <section class="sec first">
   <div class="wrap split" style="align-items:start">
-    <div class="pic tall reveal" data-par="50"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" width="560" height="706"></div>
+    <div class="pic tall reveal sticky-pic"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" width="560" height="706" style="object-position:50% 18%"></div>
     <div class="copy">
       <span class="label rise">Meet Your Agent</span>
       <h2 class="h2" data-split>Carmen Hartzell</h2>
@@ -1014,8 +1043,6 @@ about = f'''{hero_inner("hero-poster.jpg", "Meet Your Trusted Agent", "Carmen Ha
 
 {pull("Carmen made us feel more than a buyer as she really cared about our vision and needs in a home purchase.", "Robert Roy, Google Review")}
 
-{testimonials()}
-
 <section class="sec">
   <div class="wrap center">
     <span class="label rise">Follow Along</span>
@@ -1029,7 +1056,9 @@ about = f'''{hero_inner("hero-poster.jpg", "Meet Your Trusted Agent", "Carmen Ha
   </div>
 </section>
 
-{value_band()}'''
+{value_band()}
+
+{final("Let's Talk About Your Plans", "A first conversation costs nothing. Carmen answers in English and in Spanish.")}'''
 page("about.html", "Meet Your Agent | Carmen Hartzell, REALTOR® | Licensed in NC",
      "Meet Carmen Hartzell: a bilingual REALTOR® with over 20 years in the Lake Norman area and experience in residential and commercial transactions.", about)
 
@@ -1041,9 +1070,9 @@ for i, (name, en, es) in enumerate(REVIEWS):
       <figcaption class="tperson"><i aria-hidden="true">{name[0]}</i><div>{STARS}<b>{name}</b><small>Google Review</small></div></figcaption>
       <blockquote><p>&ldquo;{en}&rdquo;</p>{es_html}</blockquote>
     </figure>'''
-reviews = f'''{hero_inner("aerial-5.webp", "What Clients Say About Carmen", "Five-star Google reviews from buyers, sellers and commercial clients")}
+reviews = f'''{hero_inner("hero-reviews.webp", "What Clients Say About Carmen", "Five-star Google reviews from buyers, sellers and commercial clients", btn("#wall", "Read the Reviews") + btn("contact.html", "Work With Carmen", "btn-glass"), "Reviews", "50% 30%")}
 
-<section class="sec first">
+<section class="sec first" id="wall">
   <div class="wrap">
     {head("Client Reviews", "Positive, Responsive, Dedicated", "The words that come up again and again, in English and in Spanish.", btn("contact.html", "Work With Carmen", "btn-ink"))}
     <div class="rgrid">{rcards}</div>
@@ -1071,11 +1100,11 @@ page("reviews.html", "Client Reviews | Carmen Hartzell, REALTOR® | Lake Norman 
 es_reviews = "".join(
     f'''<figure class="rcard rise"><figcaption class="tperson"><i aria-hidden="true">{n[0]}</i><div>{STARS}<b>{n}</b><small>Reseña de Google</small></div></figcaption><blockquote><p>&ldquo;{es}&rdquo;</p></blockquote></figure>'''
     for n, en, es in REVIEWS if es)
-espanol = f'''{hero_inner("aerial-6.webp", "Su Agente de Bienes Raíces en Lake Norman", "Compre. Venda. Invierta. Con confianza y en su idioma", btn(TEL, "Llamar " + PHONE) + btn("#contacto", "Enviar un Mensaje", "btn-glass"))}
+espanol = f'''{hero_inner("hero-espanol.webp", "Su Agente de Bienes Raíces en Lake Norman", "Compre. Venda. Invierta. Con confianza y en su idioma", btn(TEL, "Llamar " + PHONE) + btn("#contacto", "Enviar un Mensaje", "btn-glass"), "Español", "50% 40%").replace(">Home<", ">Inicio<")}
 
 <section class="sec first">
   <div class="wrap split" style="align-items:start">
-    <div class="pic tall reveal" data-par="50"><img src="assets/carmen-hartzell.webp" alt="Carmen Hartzell, REALTOR®" width="560" height="706"></div>
+    <div class="pic tall reveal sticky-pic"><img src="assets/espanol-door.webp" alt="Pareja en la puerta de su casa nueva con las llaves en la mano" loading="lazy"></div>
     <div class="copy">
       <span class="label rise">Conozca a su agente</span>
       <h2 class="h2" data-split>Carmen Hartzell</h2>
@@ -1134,7 +1163,7 @@ page("espanol.html", "En Español | Carmen Hartzell, REALTOR® | Lake Norman NC"
      "Carmen Hartzell es una agente de bienes raíces bilingüe con más de 20 años en el área de Lake Norman, Carolina del Norte. ¡Se habla Español!", espanol, lang="es")
 
 # ================================================================== CONTACT
-contact = f'''{hero_inner("aerial-1.webp", "Reach Us Directly", "Contact us today for a personalized consultation")}
+contact = f'''{hero_inner("hero-contact.webp", "Reach Us Directly", "Contact us today for a personalized consultation", btn(TEL, "Call " + PHONE) + btn(SMS, "Send a Text", "btn-glass"), "Contact", "50% 55%")}
 
 <section class="sec first">
   <div class="wrap split" style="align-items:start">
@@ -1179,7 +1208,7 @@ page("contact.html", "Contact | Carmen Hartzell, REALTOR® | Cornelius NC",
      "Contact Carmen Hartzell for a personalized real estate consultation. Call or text (704) 579-9742, or visit 19453 W Catawba, Cornelius, NC 28031.", contact)
 
 # ================================================================== 404
-notfound = f'''{hero_inner("aerial-3.webp", "This Page Has Moved Out", "The address you followed is no longer here", btn("index.html", "Back to Home") + btn("properties.html", "Search Homes", "btn-glass"))}
+notfound = f'''{hero_inner("hero-lost.webp", "This Page Has Moved Out", "The address you followed is no longer here", btn("index.html", "Back to Home") + btn("properties.html", "Search Homes", "btn-glass"), "Page not found", "50% 62%")}
 
 {final("Looking for Something Specific?", "Carmen can point you to the right place.")}'''
 page("404.html", "Page Not Found | Carmen Hartzell, REALTOR®", "The page you are looking for could not be found.", notfound)

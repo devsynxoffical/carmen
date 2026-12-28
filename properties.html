@@ -8,13 +8,13 @@
 <meta property="og:title" content="Search Properties | Carmen Hartzell, REALTOR® | Lake Norman NC">
 <meta property="og:description" content="Search homes for sale in the Lake Norman area with live Canopy MLS listings from Carmen Hartzell, REALTOR®.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:image" content="assets/og-lake.jpg">
 <meta name="theme-color" content="#242B24">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -32,15 +32,16 @@
 </nav>
 <main id="content">
 <section class="hero short">
-  <div class="hero-media"><img src="assets/aerial-3.webp" alt=""></div>
+  <div class="hero-media"><img src="assets/hero-properties.webp" alt="" style="object-position:50% 50%" fetchpriority="high"></div>
   <div class="hero-in">
-    <h1 data-split>Search Homes Here</h1>
-    <p class="tag rise" style="--delay:.35s">Discover exclusive real estate opportunities</p>
-    
+    <span class="crumb rise" style="--delay:.15s"><a href="index.html">Home</a><i></i>Properties</span>
+    <h1 data-split style="--delay:.2s">Search Homes Here</h1>
+    <p class="tag rise" style="--delay:.6s">Discover exclusive real estate opportunities</p>
+    <div class="btn-row rise" style="--delay:.75s"><a class="btn " href="#listings">Browse Listings<span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a><a class="btn btn-glass" href="tel:+17045799742">(704) 579-9742<span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a></div>
   </div>
 </section>
 
-<section class="sec first">
+<section class="sec first" id="listings">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -51,6 +52,7 @@
       <div class="rise"><a class="btn btn-line" href="https://matrix.canopymls.com/Matrix/public/IDX.aspx?idx=ed693605" target="_blank" rel="noopener">Open Full Search<span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span></a></div>
     </div>
     <div class="mls rise">
+      <div class="mls-bar"><span>Live listings from the Canopy MLS</span><a href="https://matrix.canopymls.com/Matrix/public/IDX.aspx?idx=ed693605" target="_blank" rel="noopener">Search not showing? Open it in a new tab</a></div>
       <iframe data-mls title="Canopy MLS property search" loading="lazy"></iframe>
     </div>
   </div>
@@ -68,17 +70,18 @@
 </section>
 
 <section class="sec" id="areas">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label rise">Around Lake Norman</span>
-        <h2 class="h2" data-split>Know the Lake Before You Choose a Home</h2>
-        <p class="sub rise">Each town on the shoreline has its own character. Drag to explore them, then search homes in the one that fits.</p>
-      </div>
-      <div class="rise"><div class="tnav rail-nav"><button class="round" data-rail-prev aria-label="Previous towns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="round" data-rail-next aria-label="More towns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+  <div class="wrap towns">
+    <div class="towns-pic">
+      <div class="pic reveal" data-par="40"><img src="assets/towns-shore.webp" alt="Wooded lake shoreline seen from the air" loading="lazy"></div>
+      <p class="towns-note rise">Lake Norman touches four counties: Mecklenburg, Iredell, Lincoln and Catawba.</p>
+    </div>
+    <div>
+      <span class="label rise">Around Lake Norman</span>
+      <h2 class="h2" data-split>Know the Lake Before You Choose a Home</h2>
+      <p class="sub rise">Each town on the shoreline has its own character. Pick one to search homes there.</p>
+      <div class="town-list rise"><a class="town" href="properties.html" data-cursor="Search homes"><b>Cornelius</b><small>Mecklenburg County</small><span>Home to Carmen's office on West Catawba Avenue, on the lake's southeast shore.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Davidson</b><small>Mecklenburg County</small><span>A college town on the east shore, built around Davidson College and its walkable Main Street.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Huntersville</b><small>Mecklenburg County</small><span>The southern gateway to the lake and the closest of the lake towns to Charlotte.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Mooresville</b><small>Iredell County</small><span>The largest town on Lake Norman, spread along its northeast shore.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Denver</b><small>Lincoln County</small><span>The quieter west side of the lake, along Highway 16.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Sherrills Ford</b><small>Catawba County</small><span>The northwest shore, with long stretches of waterfront.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a><a class="town" href="properties.html" data-cursor="Search homes"><b>Troutman</b><small>Iredell County</small><span>The north end of the lake, next to Lake Norman State Park.</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></i></a></div>
     </div>
   </div>
-  <div class="rail" data-rail><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mecklenburg County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Cornelius</b><span>Home to Carmen's office on West Catawba Avenue, on the lake's southeast shore.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mecklenburg County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Davidson</b><span>A college town on the east shore, built around Davidson College and its walkable Main Street.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mecklenburg County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Huntersville</b><span>The southern gateway to the lake and the closest of the lake towns to Charlotte.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Iredell County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Mooresville</b><span>The largest town on Lake Norman, spread along its northeast shore.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lincoln County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Denver</b><span>The quieter west side of the lake, along Highway 16.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Catawba County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Sherrills Ford</b><span>The northwest shore, with long stretches of waterfront.</span></span></a><a class="place" href="properties.html" data-cursor="Search Homes"><span class="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Iredell County</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></span><span class="bt"><b>Troutman</b><span>The north end of the lake, next to Lake Norman State Park.</span></span></a></div>
 </section>
 
 <section class="sec" id="wishlist">
@@ -129,7 +132,7 @@
 </section>
 </main>
 <footer class="site-footer on-dark">
-  <div class="foot-bg"><img src="assets/aerial-2.webp" alt="" loading="lazy"></div>
+  <div class="foot-bg"><img src="assets/footer-lake.webp" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="subscribe">
       <h2 data-split>Subscribe Now</h2>
@@ -178,6 +181,6 @@
     <div class="bottom"><span>Copyright © <span data-year>2026</span>. All rights reserved</span><span lang="es">¡Se habla Español!</span></div>
   </div>
 </footer>
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
