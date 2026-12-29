@@ -105,7 +105,7 @@ def footer():
   <div class="wrap">
     <div class="subscribe">
       <h2 data-split>Subscribe Now</h2>
-      <p class="rise">Stay informed. Get Lake Norman real estate updates from Carmen, in English or Español.</p>
+      <p class="rise">Stay informed. Get Charlotte and Lake Norman real estate updates from Carmen, in English or Español.</p>
       <form class="subform rise" data-mail="Subscribe me to updates">
         <input type="email" name="email" placeholder="Enter Your Email" aria-label="Email" required autocomplete="email">
         <button class="btn btn-plain" type="submit">Subscribe</button>
@@ -114,7 +114,7 @@ def footer():
     <div class="foot">
       <div class="about">
         <a class="brand" href="index.html">Carmen Hartzell</a>
-        <p>Buy. Sell. Invest. Smarter.</p>
+        <p>Buy. Sell. Invest. Smarter.<br>Serving Charlotte, Lake Norman and six surrounding counties.</p>
         {social()}
       </div>
       <div>
@@ -152,6 +152,22 @@ def footer():
 </footer>'''
 
 
+COUNTIES = ["Lincoln", "Catawba", "Iredell", "Cabarrus", "Mecklenburg", "Gaston"]
+LAKES = ["Lake Norman", "Lake Hickory", "Mountain Island Lake", "Lake Wylie"]
+AREA_OPTIONS = ["Anywhere Carmen serves", "Charlotte"] + LAKES + [c + " County" for c in COUNTIES]
+
+SPECIALTIES = [
+    ("starline", "Luxury Properties", "High-end homes, shown and negotiated with care and discretion."),
+    ("tag", "Seller's Agent", "Pricing, preparation and negotiation, starting with a free Home Equity Report."),
+    ("search", "Buyer's Agent", "Showings on your schedule and an agent on your side of every offer."),
+    ("key", "First-Time Home Buyers", "Each step explained in plain terms, in English or Spanish."),
+    ("doc", "Foreclosed Properties", "Guidance on foreclosure and bank-owned purchases and the extra steps they involve."),
+    ("build", "New Construction", "Representation with builders, from the contract to the final walk-through."),
+    ("plane", "Relocation", "Help choosing an area and a home when you are moving to the Charlotte region."),
+    ("chart", "Commercial", "Sales, purchases and land for business owners and investors."),
+]
+
+
 SCHEMA = json.dumps({
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
@@ -161,7 +177,8 @@ SCHEMA = json.dumps({
     "email": EMAIL,
     "address": {"@type": "PostalAddress", "streetAddress": "19453 W Catawba", "addressLocality": "Cornelius",
                 "addressRegion": "NC", "postalCode": "28031", "addressCountry": "US"},
-    "areaServed": "Lake Norman area, North Carolina",
+    "areaServed": ["Charlotte, NC"] + [x + ", NC" for x in LAKES] + [c + " County, NC" for c in COUNTIES],
+    "knowsAbout": [x[1] for x in SPECIALTIES],
     "knowsLanguage": ["en", "es"],
     "sameAs": [FB, IG, YT],
 }, ensure_ascii=False)
@@ -184,8 +201,8 @@ def page(fname, title, desc, body, lang="en", schema=False):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">{ld}
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Tinos:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">{ld}
 </head>
 <body>
 {header(fname)}
@@ -193,7 +210,7 @@ def page(fname, title, desc, body, lang="en", schema=False):
 {body}
 </main>
 {footer()}
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
 '''
@@ -233,7 +250,7 @@ def head(label, title, sub="", extra="", center=False):
 
 
 def marquee():
-    words = ["Buy", "Sell", "Invest", "Residential", "Commercial", "Lake Norman", "Se habla Español"]
+    words = ["Buy", "Sell", "Invest", "Lake Norman", "Charlotte", "Luxury", "New Construction", "Relocation", "Commercial", "Se habla Español"]
     run = "".join(f"<span>{w}</span>" for w in words)
     return f'<div class="marquee" aria-hidden="true"><div class="track">{run}{run}</div></div>'
 
@@ -347,7 +364,7 @@ def voices(title="What Clients Say"):
 FAQ_GENERAL = [
     ("Do you speak Spanish?", "Yes. ¡Se habla Español! Carmen is a bilingual agent and a former high school Spanish teacher, so she can represent you in English or in Spanish."),
     ("How do I find out what my home is worth?", "Enter your address to request a free, personalized Home Equity Report. It is tailored specifically to your home and delivered to the email address you provide. A printed copy is available if you prefer."),
-    ("Which area do you work in?", "Carmen has over 20 years in the Lake Norman area. Her office is at 19453 W Catawba, Cornelius, NC 28031."),
+    ("Which area do you work in?", "Carmen serves Charlotte and Lincoln, Catawba, Iredell, Cabarrus, Mecklenburg and Gaston counties, including Lake Norman, Lake Hickory, Mountain Island Lake and Lake Wylie. Her office is at 19453 W Catawba, Cornelius, NC 28031."),
     ("Do you handle commercial real estate?", "Yes. Carmen offers strong representation in both residential and commercial transactions, always putting her clients' best interests first."),
     ("How can I search homes for sale?", "Open the property search to browse live listings, then call or text Carmen at (704) 579-9742 to see any of them in person."),
     ("How do I schedule a consultation?", "Call or text (704) 579-9742, or email HartzellCarmen@gmail.com, to book your personalized consultation."),
@@ -399,7 +416,7 @@ def stats():
       <div class="stat rise">{I["house"]}<b><span data-count="20" data-suffix="+">20+</span></b><span>Years in the Lake Norman area</span></div>
       <div class="stat rise" style="--delay:.08s">{I["globe"]}<b><span data-count="2">2</span></b><span>Languages: English and Español</span></div>
       <div class="stat rise" style="--delay:.16s">{I["starline"]}<b><span data-count="5">5</span>★</b><span>Google reviews from clients</span></div>
-      <div class="stat rise" style="--delay:.24s">{I["build"]}<b><span data-count="2">2</span></b><span>Specialties: residential and commercial</span></div>
+      <div class="stat rise" style="--delay:.24s">{I["build"]}<b><span data-count="8">8</span></b><span>Specialties, from first homes to commercial</span></div>
     </div>'''
 
 
@@ -436,6 +453,24 @@ def checklists(boxes):
     return f'<div class="cl2">{out}</div>'
 
 
+def area_boxes(a_title="Charlotte and the lakes", b_title="Counties", county_word="County"):
+    a = "".join(f"<li>{x}</li>" for x in ["Charlotte, NC"] + LAKES)
+    b = "".join(f"<li>{c} {county_word}</li>" if county_word == "County" else f"<li>{county_word} {c}</li>" for c in COUNTIES)
+    return f'''<div class="areas rise">
+        <div class="area-box"><h3>{a_title}</h3><ul>{a}</ul></div>
+        <div class="area-box"><h3>{b_title}</h3><ul>{b}</ul></div>
+      </div>'''
+
+
+def specialties(label="Specialties", title="Eight Specialties, One Agent", sub="From a first home to a commercial deal, Carmen handles it personally."):
+    return f'''<section class="sec" id="specialties">
+  <div class="wrap">
+    {head(label, title, sub)}
+    {feats(SPECIALTIES, 4)}
+  </div>
+</section>'''
+
+
 PLACES = [
     ("Cornelius", "Mecklenburg County", "Home to Carmen's office on West Catawba Avenue, on the lake's southeast shore."),
     ("Davidson", "Mecklenburg County", "A college town on the east shore, built around Davidson College and its walkable Main Street."),
@@ -455,12 +490,14 @@ def towns(img, alt):
   <div class="wrap towns">
     <div class="towns-pic">
       <div class="pic reveal" data-par="40"><img src="assets/{img}" alt="{alt}" loading="lazy"></div>
-      <p class="towns-note rise">Lake Norman touches four counties: Mecklenburg, Iredell, Lincoln and Catawba.</p>
+      <p class="towns-note rise">All four lakes sit along the Catawba River, from Lake Hickory in the north to Lake Wylie at the South Carolina line.</p>
     </div>
     <div>
-      <span class="label rise">Around Lake Norman</span>
-      <h2 class="h2" data-split>Know the Lake Before You Choose a Home</h2>
-      <p class="sub rise">Each town on the shoreline has its own character. Pick one to search homes there.</p>
+      <span class="label rise">Service Area</span>
+      <h2 class="h2" data-split>Charlotte, Four Lakes and Six Counties</h2>
+      <p class="sub rise">Carmen works across the Charlotte region and the lakes around it.</p>
+      {area_boxes()}
+      <span class="label towns-label rise">Towns around Lake Norman</span>
       <div class="town-list rise">{items}</div>
     </div>
   </div>
@@ -563,7 +600,7 @@ home = f'''<section class="hero" data-hero>
     <video muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-uhd="assets/hero-4k.mp4" data-hd="assets/hero-1080.mp4" data-sd="assets/hero-720.mp4"></video>
   </div>
   <div class="hero-in">
-    <span class="hero-chip rise" style="--delay:.25s"><i></i>Lake Norman, North Carolina</span>
+    <span class="hero-chip rise" style="--delay:.25s"><i></i>Lake Norman and Charlotte, NC</span>
     <h1 data-split style="--delay:.3s">The Home of Your Dreams Is Waiting for You</h1>
     <p class="tag rise" style="--delay:.8s">Discover your perfect home with confidence. Buy, sell or invest with a bilingual REALTOR® who has spent over 20 years around the lake.</p>
     <div class="btn-row rise" style="--delay:.95s">
@@ -595,6 +632,8 @@ home = f'''<section class="hero" data-hero>
     </div>
   </div>
 </section>
+
+{specialties()}
 
 <section class="expand" data-expand aria-label="Explore your dream home">
   <div class="expand-stick">
@@ -675,8 +714,8 @@ home = f'''<section class="hero" data-hero>
 {faq()}
 
 {final()}'''
-page("index.html", "Carmen Hartzell, REALTOR® | Lake Norman Homes, Cornelius NC",
-     "Buy. Sell. Invest. Smarter. Carmen Hartzell is a bilingual REALTOR® with over 20 years in the Lake Norman area. Search homes or get your free home value report.", home, schema=True)
+page("index.html", "Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC Homes",
+     "Buy. Sell. Invest. Smarter. Carmen Hartzell is a bilingual REALTOR® with over 20 years in the Lake Norman area, serving Charlotte and six surrounding counties. Search homes or get your free home value report.", home, schema=True)
 
 # ================================================================== BUYERS
 buyers = f'''{hero_inner("hero-buyers.webp", "Find a Home That Checks Every Box", "Your dream home is closer than you think", btn("properties.html", "Search Homes") + btn(TEL, PHONE, "btn-glass"), "Buyers", "50% 62%")}
@@ -755,7 +794,7 @@ buyers = f'''{hero_inner("hero-buyers.webp", "Find a Home That Checks Every Box"
         field("b", "name", "Name", required=True, auto="name"),
         field("b", "phone", "Phone", "tel", required=True, auto="tel"),
         field("b", "email", "Email", "email", full=True, required=True, auto="email"),
-        select("b", "area", "Preferred area", ["Anywhere around Lake Norman"] + [p[0] for p in PLACES]),
+        select("b", "area", "Preferred area", AREA_OPTIONS + [p[0] for p in PLACES]),
         select("b", "bedrooms", "Bedrooms", ["Any", "2 or more", "3 or more", "4 or more", "5 or more"]),
         select("b", "budget", "Budget", ["Not sure yet", "Up to $400,000", "$400,000 to $600,000", "$600,000 to $900,000", "$900,000 and above"]),
         select("b", "timeline", "When do you want to move?", ["As soon as possible", "Within 3 months", "Within 6 months", "Just exploring"]),
@@ -767,7 +806,7 @@ buyers = f'''{hero_inner("hero-buyers.webp", "Find a Home That Checks Every Box"
 {faq(FAQ_BUYERS, "Questions Buyers Ask", "Straight answers before you start touring homes.")}
 
 {final("Ready to Start Looking?", "Tell Carmen what you want in a home. She answers in English and in Spanish.")}'''
-page("buyers.html", "Buyers | Carmen Hartzell, REALTOR® | Lake Norman NC",
+page("buyers.html", "Buyers | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
      "Find a home that checks every box. Carmen Hartzell guides Lake Norman area buyers from the first showing to the keys, in English and Spanish.", buyers)
 
 # ================================================================== SELLERS
@@ -925,7 +964,7 @@ invest = f'''{hero_inner("hero-invest.webp", "Buy. Sell. Invest. Smarter.", "Res
 {faq(FAQ_INVEST, "Questions Investors Ask", "Residential, commercial and land.")}
 
 {final("Have a Property or a Project in Mind?", "A short call is enough to see whether it fits. English or Español.")}'''
-page("invest.html", "Invest and Commercial | Carmen Hartzell, REALTOR® | Lake Norman NC",
+page("invest.html", "Invest and Commercial | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
      "Residential investment, commercial and land representation in the Lake Norman area with Carmen Hartzell, a bilingual REALTOR® licensed in North Carolina.", invest)
 
 # ================================================================== PROPERTIES
@@ -967,7 +1006,7 @@ props = f'''{hero_inner("hero-properties.webp", "Search Homes Here", "Discover e
         field("p", "name", "Name", required=True, auto="name"),
         field("p", "phone", "Phone", "tel", required=True, auto="tel"),
         field("p", "email", "Email", "email", full=True, required=True, auto="email"),
-        select("p", "area", "Preferred area", ["Anywhere around Lake Norman"] + [p[0] for p in PLACES]),
+        select("p", "area", "Preferred area", AREA_OPTIONS + [p[0] for p in PLACES]),
         select("p", "type", "Property type", ["House", "Townhome or condo", "Waterfront", "Land", "Commercial"]),
         select("p", "bedrooms", "Bedrooms", ["Any", "2 or more", "3 or more", "4 or more", "5 or more"]),
         select("p", "budget", "Budget", ["Not sure yet", "Up to $400,000", "$400,000 to $600,000", "$600,000 to $900,000", "$900,000 and above"]),
@@ -977,7 +1016,7 @@ props = f'''{hero_inner("hero-properties.webp", "Search Homes Here", "Discover e
 </section>
 
 {value_band()}'''
-page("properties.html", "Search Properties | Carmen Hartzell, REALTOR® | Lake Norman NC",
+page("properties.html", "Search Properties | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
      "Search homes for sale in the Lake Norman area with live Canopy MLS listings from Carmen Hartzell, REALTOR®.", props)
 
 # ================================================================== ABOUT
@@ -1022,6 +1061,15 @@ about = f'''{hero_inner("hero-about.webp", "Meet Your Trusted Agent", "Carmen Ha
   </div>
 </section>
 
+{specialties("Specialties", "What Carmen Specializes In", "Eight areas of focus across residential and commercial real estate.")}
+
+<section class="sec">
+  <div class="wrap">
+    {head("Service Area", "Charlotte, Four Lakes and Six Counties", "Carmen works across the Charlotte region and the lakes around it.")}
+    {area_boxes()}
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap split" style="align-items:start">
     <div class="copy">
@@ -1035,7 +1083,8 @@ about = f'''{hero_inner("hero-about.webp", "Meet Your Trusted Agent", "Carmen Ha
         ("doc", "License", "North Carolina agent license #347363", ""),
         ("pin", "Office", ADDR, MAP),
         ("globe", "Languages", "English and Español", ""),
-        ("tree", "Area", "Lake Norman area, North Carolina", ""),
+        ("tree", "Area", "Charlotte, four lakes and six counties in North Carolina", ""),
+        ("starline", "Specialties", ", ".join(x[1] for x in SPECIALTIES), ""),
         ("build", "Focus", "Residential and commercial real estate", ""),
     ])}
   </div>
@@ -1093,7 +1142,7 @@ reviews = f'''{hero_inner("hero-reviews.webp", "What Clients Say About Carmen", 
 </section>
 
 {final("Ready to Write the Next Review?", "Start with a conversation about your goals.")}'''
-page("reviews.html", "Client Reviews | Carmen Hartzell, REALTOR® | Lake Norman NC",
+page("reviews.html", "Client Reviews | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
      "Read Google reviews from buyers, sellers and commercial clients of Carmen Hartzell, REALTOR® in the Lake Norman area.", reviews)
 
 # ================================================================== ESPAÑOL
@@ -1137,6 +1186,17 @@ espanol = f'''{hero_inner("hero-espanol.webp", "Su Agente de Bienes Raíces en L
 
 <section class="sec">
   <div class="wrap">
+    {head("Especialidades y zonas", "Dónde y en Qué Le Puede Ayudar", "Carmen trabaja en Charlotte, cuatro lagos y seis condados.")}
+    <div class="areas three rise">
+      <div class="area-box"><h3>Especialidades</h3><ul><li>Propiedades de lujo</li><li>Agente del vendedor</li><li>Agente del comprador</li><li>Compradores de primera vivienda</li><li>Propiedades embargadas</li><li>Construcción nueva</li><li>Reubicación</li><li>Comercial</li></ul></div>
+      <div class="area-box"><h3>Charlotte y los lagos</h3><ul>{"".join(f"<li>{x}</li>" for x in ["Charlotte, NC"] + LAKES)}</ul></div>
+      <div class="area-box"><h3>Condados</h3><ul>{"".join(f"<li>Condado de {c}</li>" for c in COUNTIES)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
     {head("Reseñas", "Lo Que Dicen Sus Clientes", center=True)}
     <div class="rgrid two">{es_reviews}</div>
   </div>
@@ -1159,7 +1219,7 @@ espanol = f'''{hero_inner("hero-espanol.webp", "Su Agente de Bienes Raíces en L
     ], "Enviar Mensaje", "Gracias. Su aplicación de correo se abrirá con el mensaje listo para enviar a Carmen.")}
   </div>
 </section>'''
-page("espanol.html", "En Español | Carmen Hartzell, REALTOR® | Lake Norman NC",
+page("espanol.html", "En Español | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
      "Carmen Hartzell es una agente de bienes raíces bilingüe con más de 20 años en el área de Lake Norman, Carolina del Norte. ¡Se habla Español!", espanol, lang="es")
 
 # ================================================================== CONTACT
