@@ -16,6 +16,8 @@ TEL = "tel:+17045799742"
 SMS = "sms:+17045799742"
 EMAIL = "HartzellCarmen@gmail.com"
 MAILTO = "mailto:" + EMAIL
+WHATSAPP = "https://wa.me/17045799742"
+GHL_FORM = "rVncqRxY8GSEsrzxSB8k"
 ADDR = "19453 W Catawba, Cornelius, NC 28031"
 MAP = "https://www.google.com/maps/search/?api=1&query=19453%20W%20Catawba%2C%20Cornelius%2C%20NC%2028031"
 MAP_EMBED = "https://www.google.com/maps?q=19453%20W%20Catawba%20Ave%2C%20Cornelius%2C%20NC%2028031&output=embed"
@@ -184,6 +186,33 @@ SCHEMA = json.dumps({
 }, ensure_ascii=False)
 
 
+WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+
+
+def floaters(lang="en"):
+    wa, mail = ("Escribir por WhatsApp", "Enviar un correo") if lang == "es" else ("Chat on WhatsApp", "Email Carmen")
+    return f'''<div class="fab">
+  <a class="wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="{wa}">{WA_ICON}<span>{wa}</span></a>
+  <a class="em" href="{MAILTO}" aria-label="{mail}">{I["mail"]}<span>{mail}</span></a>
+</div>'''
+
+
+def ghl_panel(title, sub, frame_title, alt):
+    fid = GHL_FORM
+    frame = ('<iframe src="https://api.leadconnectorhq.com/widget/form/' + fid + '" id="inline-' + fid + '" title="' + frame_title + '" '
+             'data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-trigger-value="" '
+             'data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" '
+             'data-deactivation-value="" data-form-name="Form 0" data-height="620" data-layout-iframe-id="inline-' + fid + '" '
+             'data-form-id="' + fid + '"></iframe>')
+    return f'''<div class="panel ghl rise">
+      <h3>{title}</h3>
+      <p>{sub}</p>
+      <div class="ghl-frame">{frame}</div>
+      <p class="ghl-alt">{alt} <a href="{MAILTO}">{EMAIL}</a></p>
+      <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+    </div>'''
+
+
 def page(fname, title, desc, body, lang="en", schema=False):
     ld = f'\n<script type="application/ld+json">{SCHEMA}</script>' if schema else ""
     html = f'''<!DOCTYPE html>
@@ -202,7 +231,7 @@ def page(fname, title, desc, body, lang="en", schema=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Tinos:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">{ld}
+<link rel="stylesheet" href="styles.css?v=6">{ld}
 </head>
 <body>
 {header(fname)}
@@ -210,7 +239,8 @@ def page(fname, title, desc, body, lang="en", schema=False):
 {body}
 </main>
 {footer()}
-<script src="script.js?v=5"></script>
+{floaters(lang)}
+<script src="script.js?v=6"></script>
 </body>
 </html>
 '''
@@ -1210,13 +1240,7 @@ espanol = f'''{hero_inner("hero-espanol.webp", "Su Agente de Bienes Raíces en L
       <p class="rise">Llame, envíe un mensaje de texto o escriba. Carmen le responde en español.</p>
       {rows([("phone", "Llamar", PHONE, TEL), ("chat", "Mensaje de texto", PHONE, SMS), ("mail", "Correo electrónico", EMAIL, MAILTO), ("pin", "Oficina", ADDR, MAP)])}
     </div>
-    {panel("Enviar un mensaje", "¡Se habla Español!", "Mensaje desde el sitio web (Español)", [
-        field("e", "nombre", "Nombre", required=True, auto="name"),
-        field("e", "telefono", "Teléfono", "tel", required=True, auto="tel"),
-        field("e", "correo", "Correo electrónico", "email", full=True, required=True, auto="email"),
-        select("e", "interes", "Me interesa", ["Comprar una casa", "Vender mi casa", "Invertir", "Bienes raíces comerciales", "Otro"], full=True),
-        field("e", "mensaje", "Mensaje", "textarea", full=True),
-    ], "Enviar Mensaje", "Gracias. Su aplicación de correo se abrirá con el mensaje listo para enviar a Carmen.")}
+    {ghl_panel("Deje sus datos", "Carmen le llama o le escribe en español.", "Formulario de contacto de Carmen Hartzell", "¿Prefiere escribir un correo?")}
   </div>
 </section>'''
 page("espanol.html", "En Español | Carmen Hartzell, REALTOR® | Lake Norman and Charlotte NC",
@@ -1234,13 +1258,7 @@ contact = f'''{hero_inner("hero-contact.webp", "Reach Us Directly", "Contact us 
       {rows([("phone", "Call us", PHONE, TEL), ("chat", "Text", PHONE, SMS), ("mail", "Email us", EMAIL, MAILTO), ("pin", "Office", ADDR, MAP)])}
       <div class="rise">{social()}</div>
     </div>
-    {panel("Send a message", "¡Se habla Español!", "Consultation request from the website", [
-        field("c", "name", "Name", required=True, auto="name"),
-        field("c", "phone", "Phone", "tel", required=True, auto="tel"),
-        field("c", "email", "Email", "email", full=True, required=True, auto="email"),
-        select("c", "interest", "I am interested in", ["Buying a home", "Selling my home", "Investing", "Commercial real estate", "Something else"], full=True),
-        field("c", "message", "Message", "textarea", full=True),
-    ], "Send Message", consent=True)}
+    {ghl_panel("Leave your details", "Carmen will call or text you back. ¡Se habla Español!", "Carmen Hartzell contact form", "Prefer to write an email?")}
   </div>
 </section>
 

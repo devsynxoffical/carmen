@@ -27,3 +27,12 @@ Styles live in `styles.css`, behaviour in `script.js`, media in `assets/`.
 - Hero film source: "Scenic aerial view of lakeside community at sunset" by Rafael Martinez on Pexels (video 37876453). It shows a lakeside community, not Lake Norman itself.
 - Photos are from Pexels (free for commercial use), one per slot. `carmen-hartzell.webp` is the client's own portrait.
 - Asset files are cached for a week (`vercel.json`), so give a replaced file a new name.
+
+## Contact buttons and CRM form
+
+- Floating WhatsApp and email buttons are on every page (`floaters()` in `tools/build.py`). The WhatsApp link uses Carmen's mobile number.
+- The Contact and Español pages embed the GoHighLevel form `GHL_FORM` through the standard `form_embed.js` script. Labels, button text and notifications are edited inside GoHighLevel, not here.
+
+## Hostinger upload
+
+Upload the HTML files, `styles.css`, `script.js`, `.htaccess` and the `assets` folder to `public_html`. `.htaccess` sets the 404 page, MIME types and cache headers. Vercel ignores it.
