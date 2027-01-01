@@ -35,4 +35,11 @@ Styles live in `styles.css`, behaviour in `script.js`, media in `assets/`.
 
 ## Hostinger upload
 
-Upload the HTML files, `styles.css`, `script.js`, `.htaccess` and the `assets` folder to `public_html`. `.htaccess` sets the 404 page, MIME types and cache headers. Vercel ignores it.
+Upload the HTML files, `styles.css`, `script.js`, `sitemap.xml`, `robots.txt`, `.htaccess` and the `assets` folder to `public_html`. `.htaccess` sets the 404 page, MIME types and cache headers. Vercel ignores it.
+
+## Local SEO
+
+- `tools/areas.py` holds the copy for 21 area pages: Charlotte, four lakes, six counties and ten Lake Norman towns. `areas.html` is the hub. The copy is descriptive only, with no prices or market statistics.
+- Every page has a canonical URL, Open Graph tags and JSON-LD (RealEstateAgent, BreadcrumbList, FAQPage on area pages).
+- `sitemap.xml` and `robots.txt` are written by the build. The public domain is set once as `SITE` at the top of `tools/build.py`.
+- Add `sitemap.xml` and `robots.txt` to the Hostinger upload.
