@@ -220,6 +220,7 @@ def page(fname, title, desc, body, lang="en", schema=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="0lFu8-rGJ5ZwWr-HMv1nf-q6j4Z1LD3KbOvf6msIhU0" />
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
