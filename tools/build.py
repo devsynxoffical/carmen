@@ -182,6 +182,7 @@ SCHEMA = json.dumps({
     "slogan": "Buy. Sell. Invest. Smarter.",
     "url": SITE + "/",
     "image": SITE + "/assets/og-lake.jpg",
+    "logo": SITE + "/assets/carmen-hartzell-logo.png",
     "telephone": "+1-704-579-9742",
     "email": EMAIL,
     "address": {"@type": "PostalAddress", "streetAddress": "19453 W Catawba", "addressLocality": "Cornelius",
@@ -1344,7 +1345,7 @@ def crumbs_ld(trail):
 
 
 AGENT_LD = {"@type": "RealEstateAgent", "@id": SITE + "/#agent", "name": "Carmen Hartzell, REALTOR®", "url": SITE + "/",
-            "telephone": "+1-704-579-9742", "email": EMAIL, "image": SITE + "/assets/og-lake.jpg",
+            "telephone": "+1-704-579-9742", "email": EMAIL, "image": SITE + "/assets/og-lake.jpg", "logo": SITE + "/assets/carmen-hartzell-logo.png",
             "address": {"@type": "PostalAddress", "streetAddress": "19453 W Catawba", "addressLocality": "Cornelius",
                         "addressRegion": "NC", "postalCode": "28031", "addressCountry": "US"},
             "knowsLanguage": ["en", "es"]}
