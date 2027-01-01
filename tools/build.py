@@ -22,9 +22,9 @@ EMAIL = "HartzellCarmen@gmail.com"
 MAILTO = "mailto:" + EMAIL
 WHATSAPP = "https://wa.me/17045799742"
 GHL_FORM = "rVncqRxY8GSEsrzxSB8k"
-ADDR = "19453 W Catawba, Cornelius, NC 28031"
-MAP = "https://www.google.com/maps/search/?api=1&query=19453%20W%20Catawba%2C%20Cornelius%2C%20NC%2028031"
-MAP_EMBED = "https://www.google.com/maps?q=19453%20W%20Catawba%20Ave%2C%20Cornelius%2C%20NC%2028031&output=embed"
+ADDR = "709 Northeast Dr Unit 20, Suite 6, Davidson, NC 28036"
+MAP = "https://www.google.com/maps/search/?api=1&query=709%20Northeast%20Dr%2C%20Davidson%2C%20NC%2028036"
+MAP_EMBED = "https://www.google.com/maps?q=709%20Northeast%20Dr%2C%20Davidson%2C%20NC%2028036&output=embed"
 MLS = "https://matrix.canopymls.com/Matrix/public/IDX.aspx?idx=ed693605"
 FB = "https://facebook.com/profile.php?id=61551078063645"
 IG = "https://www.instagram.com/carmenhartzellrealtor/"
@@ -185,8 +185,8 @@ SCHEMA = json.dumps({
     "logo": SITE + "/assets/carmen-hartzell-logo.png",
     "telephone": "+1-704-579-9742",
     "email": EMAIL,
-    "address": {"@type": "PostalAddress", "streetAddress": "19453 W Catawba", "addressLocality": "Cornelius",
-                "addressRegion": "NC", "postalCode": "28031", "addressCountry": "US"},
+    "address": {"@type": "PostalAddress", "streetAddress": "709 Northeast Dr Unit 20, Suite 6", "addressLocality": "Davidson",
+                "addressRegion": "NC", "postalCode": "28036", "addressCountry": "US"},
     "areaServed": ["Charlotte, NC"] + [x + ", NC" for x in LAKES] + [c + " County, NC" for c in COUNTIES],
     "knowsAbout": [x[1] for x in SPECIALTIES],
     "knowsLanguage": ["en", "es"],
@@ -417,7 +417,7 @@ def voices(title="What Clients Say"):
 FAQ_GENERAL = [
     ("Do you speak Spanish?", "Yes. ¡Se habla Español! Carmen is a bilingual agent and a former high school Spanish teacher, so she can represent you in English or in Spanish."),
     ("How do I find out what my home is worth?", "Enter your address to request a free, personalized Home Equity Report. It is tailored specifically to your home and delivered to the email address you provide. A printed copy is available if you prefer."),
-    ("Which area do you work in?", "Carmen serves Charlotte and Lincoln, Catawba, Iredell, Cabarrus, Mecklenburg and Gaston counties, including Lake Norman, Lake Hickory, Mountain Island Lake and Lake Wylie. Her office is at 19453 W Catawba, Cornelius, NC 28031."),
+    ("Which area do you work in?", "Carmen serves Charlotte and Lincoln, Catawba, Iredell, Cabarrus, Mecklenburg and Gaston counties, including Lake Norman, Lake Hickory, Mountain Island Lake and Lake Wylie. Her office is at 709 Northeast Dr Unit 20, Suite 6, Davidson, NC 28036."),
     ("Do you handle commercial real estate?", "Yes. Carmen offers strong representation in both residential and commercial transactions, always putting her clients' best interests first."),
     ("How can I search homes for sale?", "Open the property search to browse live listings, then call or text Carmen at (704) 579-9742 to see any of them in person."),
     ("How do I schedule a consultation?", "Call or text (704) 579-9742, or email HartzellCarmen@gmail.com, to book your personalized consultation."),
@@ -527,7 +527,7 @@ def specialties(label="Specialties", title="Eight Specialties, One Agent", sub="
 
 
 PLACES = [
-    ("Cornelius", "Mecklenburg County", "Home to Carmen's office on West Catawba Avenue, on the lake's southeast shore."),
+    ("Cornelius", "Mecklenburg County", "Waterfront homes, condos and parks on the lake's southeast shore."),
     ("Davidson", "Mecklenburg County", "A college town on the east shore, built around Davidson College and its walkable Main Street."),
     ("Huntersville", "Mecklenburg County", "The southern gateway to the lake and the closest of the lake towns to Charlotte."),
     ("Mooresville", "Iredell County", "The largest town on Lake Norman, spread along its northeast shore."),
@@ -756,7 +756,7 @@ home = f'''<section class="hero" data-hero>
       <ul class="checks dark rise">
         <li>REALTOR®, licensed in North Carolina</li>
         <li>Agent license #347363</li>
-        <li>Office in Cornelius, on West Catawba</li>
+        <li>Office in Davidson, NC</li>
       </ul>
       <div class="btn-row rise">{btn("about.html", "Meet Carmen", "btn-ink")}{btn(TEL, PHONE, "btn-line")}</div>
     </div>
@@ -1222,7 +1222,7 @@ espanol = f'''{hero_inner("hero-espanol.webp", "Su Agente de Bienes Raíces en L
       <ul class="checks dark rise">
         <li>REALTOR® con licencia en Carolina del Norte</li>
         <li>Licencia de agente #347363</li>
-        <li>Oficina en Cornelius, NC</li>
+        <li>Oficina en Davidson, NC</li>
       </ul>
     </div>
   </div>
@@ -1290,7 +1290,7 @@ contact = f'''{hero_inner("hero-contact.webp", "Reach Us Directly", "Contact us 
 
 <section class="sec">
   <div class="wrap">
-    {head("Visit the Office", "Find Us in Cornelius", ADDR, btn(MAP, "Get Directions", "btn-line", ' target="_blank" rel="noopener"'))}
+    {head("Visit the Office", "Find Us in Davidson", ADDR, btn(MAP, "Get Directions", "btn-line", ' target="_blank" rel="noopener"'))}
     <div class="map rise"><iframe src="{MAP_EMBED}" title="Map of the office at {ADDR}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>
@@ -1308,8 +1308,8 @@ contact = f'''{hero_inner("hero-contact.webp", "Reach Us Directly", "Contact us 
 </section>
 
 {faq()}'''
-page("contact.html", "Contact Carmen Hartzell, REALTOR® | Cornelius, NC Office",
-     "Contact Carmen Hartzell for a personalized real estate consultation. Call or text (704) 579-9742, or visit 19453 W Catawba, Cornelius, NC 28031.", contact)
+page("contact.html", "Contact Carmen Hartzell, REALTOR® | Davidson, NC Office",
+     "Contact Carmen Hartzell for a personalized real estate consultation. Call or text (704) 579-9742, or visit 709 Northeast Dr Unit 20, Suite 6, Davidson, NC 28036.", contact)
 
 # ================================================================== 404
 notfound = f'''{hero_inner("hero-lost.webp", "This Page Has Moved Out", "The address you followed is no longer here", btn("index.html", "Back to Home") + btn("properties.html", "Search Homes", "btn-glass"), "Page not found", "50% 62%")}
@@ -1346,8 +1346,8 @@ def crumbs_ld(trail):
 
 AGENT_LD = {"@type": "RealEstateAgent", "@id": SITE + "/#agent", "name": "Carmen Hartzell, REALTOR®", "url": SITE + "/",
             "telephone": "+1-704-579-9742", "email": EMAIL, "image": SITE + "/assets/og-lake.jpg", "logo": SITE + "/assets/carmen-hartzell-logo.png",
-            "address": {"@type": "PostalAddress", "streetAddress": "19453 W Catawba", "addressLocality": "Cornelius",
-                        "addressRegion": "NC", "postalCode": "28031", "addressCountry": "US"},
+            "address": {"@type": "PostalAddress", "streetAddress": "709 Northeast Dr Unit 20, Suite 6", "addressLocality": "Davidson",
+                        "addressRegion": "NC", "postalCode": "28036", "addressCountry": "US"},
             "knowsLanguage": ["en", "es"]}
 
 
@@ -1430,11 +1430,11 @@ hub = f'''{hero_plain("Areas Carmen Serves in North Carolina", "Charlotte, four 
     <div class="copy">
       <span class="label rise">North Carolina</span>
       <h2 class="h2" data-split>One Agent Across the Charlotte Region</h2>
-      <p class="rise">Carmen Hartzell is a licensed North Carolina REALTOR® with an office in Cornelius. She works across the Charlotte region: the city of Charlotte, six surrounding counties and four lakes on the Catawba River.</p>
+      <p class="rise">Carmen Hartzell is a licensed North Carolina REALTOR® with an office in Davidson. She works across the Charlotte region: the city of Charlotte, six surrounding counties and four lakes on the Catawba River.</p>
       <p class="rise">Choose an area below to read about it, or go straight to the property search.</p>
       <div class="btn-row rise">{btn("contact.html", "Talk to Carmen", "btn-ink")}{btn("properties.html", "Search Properties", "btn-line")}</div>
     </div>
-    {glance_box("At a glance", [("State", "North Carolina"), ("License", "#347363"), ("Office", "Cornelius, NC"), ("Languages", "English and Español")])}
+    {glance_box("At a glance", [("State", "North Carolina"), ("License", "#347363"), ("Office", "Davidson, NC"), ("Languages", "English and Español")])}
   </div>
 </section>
 
